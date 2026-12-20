@@ -5800,61 +5800,23 @@
             <div class="eyebrow">18 · Answer rehearsal</div>
             <h1>Build a reusable bank of spoken answers.</h1>
             <p class="lead">
-              Practise aloud, capture what you said, score yourself once, and
-              return to weak answers. Notes and scores stay in this browser.
+              Study each question with the suggested spoken answer, evaluation
+              cues and follow-ups.
             </p>
             <div class="card">
               <div class="rehearsal-meta">
                 <span class="pill" id="qCat">Leadership</span>
                 <span class="pill" id="qNo">1 / 20</span>
-                <span class="pill" id="rehearsalProgress">0 practiced</span>
-                <span class="pill timer" id="timerDisplay">1:30</span>
               </div>
-              <label>Filter</label>
-              <select id="rehearsalFilter">
-                <option value="all">All questions</option>
-                <option value="todo">Not practised yet</option>
-                <option value="weak">Weak (score 1–2)</option>
-                <option value="strong">Strong (score 4–5)</option>
-              </select>
               <div class="q" id="question"></div>
-              <label>Your spoken answer notes</label>
-              <textarea
-                id="answerNotes"
-                placeholder="Bullet what you said, evidence used, and what felt weak..."
-              ></textarea>
-              <label>Self-score (1–5)</label>
-              <div class="score-row" id="scoreRow">
-                <button type="button" data-score="1">1</button>
-                <button type="button" data-score="2">2</button>
-                <button type="button" data-score="3">3</button>
-                <button type="button" data-score="4">4</button>
-                <button type="button" data-score="5">5</button>
-              </div>
+              <div class="feedback" id="criteria"></div>
               <div class="topactions" style="margin-top: 12px">
-                <button class="btn" id="timerToggle" type="button">
-                  Start 90s timer
-                </button>
-                <button class="btn" id="showCriteria" type="button">
-                  Reveal cues
-                </button>
                 <button class="btn" id="prevQuestion" type="button">
-                  ← Previous
+                  ← Previous question
                 </button>
                 <button class="btn primary" id="nextQuestion" type="button">
-                  Next →
+                  Next question →
                 </button>
-              </div>
-              <div class="feedback" id="criteria" hidden></div>
-              <p class="small" style="margin-top: 12px">
-                Aim for 90–120 seconds. Score 4+ only when structure, evidence,
-                judgement and reflection are all solid.
-              </p>
-            </div>
-            <div class="card" style="margin-top: 14px">
-              <h2>Weak answers to revisit</h2>
-              <div class="weak-list" id="weakList">
-                <p class="small">No weak answers saved yet.</p>
               </div>
             </div>
             <label class="check"
@@ -5867,8 +5829,9 @@
             <div class="eyebrow">19 · Judgement & recall</div>
             <h1>Train judgement and framework recall in one place.</h1>
             <p class="lead">
-              Work a scenario, write your first move, then compare. Switch to
-              recall mode to mark frameworks you can explain without notes.
+              Read the scenario, then study the suggested answer and follow-ups.
+              Switch to recall mode to check frameworks you can explain without
+              notes.
             </p>
             <div class="drill-tabs" id="drillTabs">
               <button type="button" class="active" data-drill="cases">
@@ -5886,15 +5849,8 @@
                 </div>
                 <h2 id="caseTitle"></h2>
                 <p id="casePrompt"></p>
-                <label>What would you do first?</label>
-                <textarea
-                  id="caseAnswer"
-                  placeholder="Write your approach before revealing the suggested path..."
-                ></textarea>
+                <div class="feedback" id="caseFeedback"></div>
                 <div class="topactions" style="margin-top: 12px">
-                  <button class="btn" id="caseReveal" type="button">
-                    Reveal suggested approach
-                  </button>
                   <button class="btn" id="casePrev" type="button">
                     ← Previous
                   </button>
@@ -5902,7 +5858,6 @@
                     Next →
                   </button>
                 </div>
-                <div class="feedback" id="caseFeedback"></div>
                 <label class="check" style="margin-top: 12px"
                   ><input type="checkbox" id="caseReady" /> I can explain this
                   approach without the prompt.</label
@@ -5916,10 +5871,10 @@
                   <span class="pill" id="recallKnown">0 known</span>
                 </div>
                 <div class="q" id="flashQ"></div>
-                <div class="feedback" id="flashA" hidden></div>
+                <div class="feedback" id="flashA"></div>
                 <div class="topactions" style="margin-top: 12px">
                   <button class="btn" id="flip" type="button">
-                    Reveal answer
+                    Hide answer
                   </button>
                   <button class="btn" id="markLearning" type="button">
                     Still learning
@@ -11394,163 +11349,27 @@
         ]
       ];
 
-      let qi = 0,
-        timerId = null,
-        timerLeft = 90;
-
-      function saveRehearsal() {
-        localStorage.setItem("clacademy_rehearsal", JSON.stringify(rehearsal));
-      }
-      function filteredIndexes() {
-        const mode = $("#rehearsalFilter")?.value || "all";
-        return qs
-          .map((_, i) => i)
-          .filter((i) => {
-            const r = rehearsal[i] || {};
-            if (mode === "todo") return !(r.notes || r.score);
-            if (mode === "weak") return r.score && r.score <= 2;
-            if (mode === "strong") return r.score && r.score >= 4;
-            return true;
-          });
-      }
-      function practicedCount() {
-        return Object.values(rehearsal).filter((r) => r.notes || r.score).length;
-      }
+      let qi = 0;
       function showQ() {
-        const list = filteredIndexes();
-        if (!list.length) {
-          $("#question").textContent =
-            "No questions match this filter. Switch filter or practise more answers.";
-          $("#qCat").textContent = "—";
-          $("#qNo").textContent = "0 / 0";
-          return;
-        }
-        if (!list.includes(qi)) qi = list[0];
         const q = qs[qi];
-        const saved = rehearsal[qi] || {};
         $("#qCat").textContent = q[0];
         $("#qNo").textContent = qi + 1 + " / " + qs.length;
         $("#question").textContent = q[1];
-        $("#criteria").hidden = true;
         $("#criteria").innerHTML =
-          '<h3>Evaluation cues</h3><p>' + esc(q[2]) +
-          '</p><h3>Suggested spoken answer</h3><p>' +
+          "<h3>Suggested spoken answer</h3><p>" +
           esc(q[3]).replace(/\n/g, "<br>") +
-          '</p><h3>Probable follow-ups</h3><ul>' +
+          "</p><h3>Evaluation cues</h3><p>" +
+          esc(q[2]) +
+          "</p><h3>Probable follow-ups</h3><ul>" +
           q[4].map((f) => "<li>" + esc(f) + "</li>").join("") +
           "</ul>";
-        $("#answerNotes").value = saved.notes || "";
-        $$("#scoreRow button").forEach((b) =>
-          b.classList.toggle("active", Number(b.dataset.score) === saved.score),
-        );
-        $("#rehearsalProgress").textContent =
-          practicedCount() + " / " + qs.length + " practiced";
-        renderWeakList();
       }
-      function persistCurrentRehearsal() {
-        const notesVal = $("#answerNotes").value.trim();
-        const active = $("#scoreRow button.active");
-        const score = active ? Number(active.dataset.score) : undefined;
-        if (!notesVal && !score) {
-          delete rehearsal[qi];
-        } else {
-          rehearsal[qi] = { notes: notesVal, score };
-        }
-        saveRehearsal();
-        $("#rehearsalProgress").textContent =
-          practicedCount() + " / " + qs.length + " practiced";
-        renderWeakList();
-      }
-      function renderWeakList() {
-        const weak = Object.entries(rehearsal)
-          .filter(([, v]) => v.score && v.score <= 2)
-          .map(([k]) => Number(k));
-        $("#weakList").innerHTML = weak.length
-          ? weak
-              .map(
-                (i) =>
-                  '<button type="button" data-jump="' +
-                  i +
-                  '">Q' +
-                  (i + 1) +
-                  " · " +
-                  esc(qs[i][1]) +
-                  " · score " +
-                  rehearsal[i].score +
-                  "</button>",
-              )
-              .join("")
-          : '<p class="small">No weak answers saved yet.</p>';
-      }
-      $("#weakList")?.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-jump]");
-        if (!b) return;
-        persistCurrentRehearsal();
-        qi = Number(b.dataset.jump);
-        showQ();
-      });
-      $("#answerNotes")?.addEventListener("input", persistCurrentRehearsal);
-      $("#scoreRow")?.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-score]");
-        if (!b) return;
-        $$("#scoreRow button").forEach((x) =>
-          x.classList.toggle("active", x === b),
-        );
-        persistCurrentRehearsal();
-      });
-      $("#rehearsalFilter")?.addEventListener("change", () => {
-        persistCurrentRehearsal();
-        const list = filteredIndexes();
-        qi = list[0] ?? 0;
-        showQ();
-      });
-      $("#showCriteria").onclick = () =>
-        ($("#criteria").hidden = !$("#criteria").hidden);
       function stepQuestion(dir) {
-        persistCurrentRehearsal();
-        const list = filteredIndexes();
-        if (!list.length) return;
-        let pos = list.indexOf(qi);
-        if (pos < 0) pos = 0;
-        pos = (pos + dir + list.length) % list.length;
-        qi = list[pos];
-        stopTimer(true);
+        qi = (qi + dir + qs.length) % qs.length;
         showQ();
       }
       $("#nextQuestion").onclick = () => stepQuestion(1);
       $("#prevQuestion").onclick = () => stepQuestion(-1);
-
-      function stopTimer(reset) {
-        clearInterval(timerId);
-        timerId = null;
-        if (reset) timerLeft = 90;
-        $("#timerDisplay").textContent =
-          Math.floor(timerLeft / 60) +
-          ":" +
-          String(timerLeft % 60).padStart(2, "0");
-        $("#timerToggle").textContent = "Start 90s timer";
-      }
-      function tickTimer() {
-        timerLeft -= 1;
-        $("#timerDisplay").textContent =
-          Math.floor(Math.max(timerLeft, 0) / 60) +
-          ":" +
-          String(Math.max(timerLeft, 0) % 60).padStart(2, "0");
-        if (timerLeft <= 0) {
-          stopTimer(false);
-          $("#timerToggle").textContent = "Time up — restart";
-        }
-      }
-      $("#timerToggle").onclick = () => {
-        if (timerId) {
-          stopTimer(true);
-          return;
-        }
-        timerLeft = 90;
-        $("#timerToggle").textContent = "Stop timer";
-        tickTimer();
-        timerId = setInterval(tickTimer, 1000);
-      };
       showQ();
 
       const cases = [
@@ -11770,17 +11589,16 @@ I recognise that formal people management and some responsibilities such as budg
         $("#caseNo").textContent = "Case " + (ci + 1) + " / " + cases.length;
         $("#caseTitle").textContent = c.title;
         $("#casePrompt").textContent = c.prompt;
-        $("#caseAnswer").value = drillState.caseAnswers[ci] || "";
         $("#caseReady").checked = !!drillState.caseReady[ci];
 
         const answerHtml = esc(c.answer).replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>");
         const followupsHtml = (c.followups || [])
           .map(([question, answer]) =>
-            '<details class="item" style="margin-top:10px"><summary><b>' +
+            '<div class="item" style="margin-top:10px"><b>' +
             esc(question) +
-            '</b></summary><p style="margin-top:8px">' +
+            '</b><p style="margin-top:8px">' +
             esc(answer).replace(/\n/g, "<br>") +
-            "</p></details>",
+            "</p></div>",
           )
           .join("");
         $("#caseFeedback").innerHTML =
@@ -11805,23 +11623,12 @@ I recognise that formal people management and some responsibilities such as budg
         $("#caseReadyPct").textContent = ready + " / " + cases.length + " ready";
       }
       function persistCase() {
-        drillState.caseAnswers[ci] = $("#caseAnswer").value;
         drillState.caseReady[ci] = $("#caseReady").checked;
         saveDrills();
         const ready = Object.values(drillState.caseReady).filter(Boolean).length;
         $("#caseReadyPct").textContent = ready + " / " + cases.length + " ready";
       }
-      $("#caseAnswer")?.addEventListener("input", persistCase);
       $("#caseReady")?.addEventListener("change", persistCase);
-      $("#caseReveal").onclick = () => {
-        const feedback = $("#caseFeedback");
-        const shouldShow = feedback.style.display === "none";
-        feedback.style.display = shouldShow ? "block" : "none";
-        $("#caseReveal").textContent = shouldShow
-          ? "Hide suggested approach"
-          : "Show suggested approach";
-      };
-      $("#caseReveal").textContent = "Hide suggested approach";
       $("#casePrev").onclick = () => {
         persistCase();
         ci = (ci - 1 + cases.length) % cases.length;
@@ -11844,7 +11651,9 @@ I recognise that formal people management and some responsibilities such as budg
         $("#flashNo").textContent = "Card " + (fi + 1) + " / " + cards.length;
         $("#flashQ").textContent = cards[fi][0];
         $("#flashA").textContent = cards[fi][1];
-        $("#flashA").hidden = true;
+        $("#flashA").hidden = false;
+        $("#flashA").style.display = "block";
+        $("#flip").textContent = "Hide answer";
         const known = Object.values(drillState.known).filter(Boolean).length;
         $("#recallKnown").textContent = known + " / " + cards.length + " known";
       }
@@ -11855,7 +11664,13 @@ I recognise that formal people management and some responsibilities such as budg
         fi = queue[(pos + 1) % queue.length];
         showFlash();
       }
-      $("#flip").onclick = () => ($("#flashA").hidden = !$("#flashA").hidden);
+      $("#flip").onclick = () => {
+        const answer = $("#flashA");
+        const shouldShow = answer.hidden || answer.style.display === "none";
+        answer.hidden = !shouldShow;
+        answer.style.display = shouldShow ? "block" : "none";
+        $("#flip").textContent = shouldShow ? "Hide answer" : "Show answer";
+      };
       $("#markKnown").onclick = () => {
         drillState.known[fi] = true;
         saveDrills();
