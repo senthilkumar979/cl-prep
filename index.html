@@ -5902,7 +5902,7 @@
                     Next →
                   </button>
                 </div>
-                <div class="feedback" id="caseFeedback" hidden></div>
+                <div class="feedback" id="caseFeedback" hidden style="display:none"></div>
                 <label class="check" style="margin-top: 12px"
                   ><input type="checkbox" id="caseReady" /> I can explain this
                   approach without the prompt.</label
@@ -11799,6 +11799,7 @@ I recognise that formal people management and some responsibilities such as budg
             : "") +
           "</div>";
         $("#caseFeedback").hidden = true;
+        $("#caseFeedback").style.display = "none";
 
         const ready = Object.values(drillState.caseReady).filter(Boolean).length;
         $("#caseReadyPct").textContent = ready + " / " + cases.length + " ready";
@@ -11812,8 +11813,15 @@ I recognise that formal people management and some responsibilities such as budg
       }
       $("#caseAnswer")?.addEventListener("input", persistCase);
       $("#caseReady")?.addEventListener("change", persistCase);
-      $("#caseReveal").onclick = () =>
-        ($("#caseFeedback").hidden = !$("#caseFeedback").hidden);
+      $("#caseReveal").onclick = () => {
+        const feedback = $("#caseFeedback");
+        const shouldShow = feedback.hidden || feedback.style.display === "none";
+        feedback.hidden = !shouldShow;
+        feedback.style.display = shouldShow ? "block" : "none";
+        $("#caseReveal").textContent = shouldShow
+          ? "Hide suggested approach"
+          : "Reveal suggested approach";
+      };
       $("#casePrev").onclick = () => {
         persistCase();
         ci = (ci - 1 + cases.length) % cases.length;
