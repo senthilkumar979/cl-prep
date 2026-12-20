@@ -11782,17 +11782,38 @@ I recognise that formal people management and some responsibilities such as budg
       function showCase() {
         const c = cases[ci];
         $("#caseNo").textContent = "Case " + (ci + 1) + " / " + cases.length;
-        $("#caseTitle").textContent = c[0];
-        $("#casePrompt").textContent = c[1];
+        $("#caseTitle").textContent = c.title;
+        $("#casePrompt").textContent = c.prompt;
         $("#caseAnswer").value = drillState.caseAnswers[ci] || "";
         $("#caseReady").checked = !!drillState.caseReady[ci];
-        $("#caseFeedback").hidden = true;
+
+        const answerHtml = esc(c.answer).replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>");
+        const followupsHtml = (c.followups || [])
+          .map(([question, answer]) =>
+            '<details class="item" style="margin-top:10px"><summary><b>' +
+            esc(question) +
+            '</b></summary><p style="margin-top:8px">' +
+            esc(answer).replace(/\n/g, "<br>") +
+            "</p></details>",
+          )
+          .join("");
         $("#caseFeedback").innerHTML =
-          "<b>Suggested approach</b><p>" +
-          esc(c[2]) +
-          '</p><span class="pill">Frameworks: ' +
-          esc(c[3]) +
-          "</span>";
+          '<div class="stack">' +
+          "<div><b>Suggested answer</b><p>" +
+          answerHtml +
+          "</p></div>" +
+          (c.evidence
+            ? "<div><b>Connect to your experience</b><p>" + esc(c.evidence) + "</p></div>"
+            : "") +
+          (c.frameworks
+            ? '<div><span class="pill">Frameworks: ' + esc(c.frameworks) + "</span></div>"
+            : "") +
+          (followupsHtml
+            ? "<div><b>Probable follow-up questions</b>" + followupsHtml + "</div>"
+            : "") +
+          "</div>";
+        $("#caseFeedback").hidden = true;
+
         const ready = Object.values(drillState.caseReady).filter(Boolean).length;
         $("#caseReadyPct").textContent = ready + " / " + cases.length + " ready";
       }
