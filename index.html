@@ -11568,48 +11568,192 @@
       showQ();
 
       const cases = [
-        [
-          "Senior developer resists a shared standard",
-          "A respected expert says a shared engineering standard slows delivery and continues using a different approach.",
-          "Understand the technical concern; inspect evidence; assess security, maintainability and team impact; involve technical owners; agree an experiment or decision path; clarify exception process and follow up.",
-          "GROW · SBI · RAPID · PDCA",
-        ],
-        [
-          "Production incident vs strategic deadline",
-          "A critical service incident requires engineering attention while a strategic delivery milestone is at risk.",
-          "Stabilise per incident governance; assess severity and customer impact; identify decision authority; communicate trade-offs; replan delivery; conduct a blameless review and address root causes.",
-          "RAPID · RACI · Five Whys",
-        ],
-        [
-          "Repeated missed commitments",
-          "A team member repeatedly misses commitments and other team members are absorbing the work.",
-          "Discuss privately with dated examples; clarify standards; hear their perspective; diagnose capacity, capability, clarity or behaviour; agree support and measurable milestones; follow HR policy.",
-          "SBI · GROW · SMART",
-        ],
-        [
-          "AI testing requested immediately",
-          "Business stakeholders expect AI testing automation to be rolled out quickly across several teams.",
-          "Clarify problem; choose approved low-risk pilot; assess data/security; retain human review; establish quality, time and risk measures; compare baseline; scale only if value is proven.",
-          "PDCA · SMART · Risk-based prioritisation",
-        ],
-        [
-          "Onshore/offshore ownership dispute",
-          "Teams disagree about hand-offs, responsibility and who should resolve production defects.",
-          "Hear both sides; clarify outcomes and hand-offs; map responsibilities; agree working agreements and escalation paths; document decisions and review flow.",
-          "RACI · DESC · Collaboration",
-        ],
-        [
-          "Budget forecast overrun",
-          "The chapter forecast indicates spending may exceed the approved plan.",
-          "Validate actuals and forecast; identify drivers and commitments; assess business impact; discuss options with finance and accountable owners; follow delegation and approval rules; communicate early.",
-          "Scenario analysis · RACI",
-        ],
-        [
-          "Local-language challenge",
-          "A chapter member struggles to participate fully in a local-language meeting.",
-          "Understand communication needs; clarify role requirements and options; involve HR or appropriate owner; ensure employee conversations remain fair and effective. Also clarify your own role-language fit.",
-          "Inclusive leadership · Stakeholder alignment",
-        ],
+        {
+          title: "Senior developer resists a shared standard",
+          prompt: "A respected expert says a shared engineering standard slows delivery and continues using a different approach.",
+          answer: `I would not immediately treat this as a compliance or attitude problem. I would first understand the technical reasoning behind the developer's position. A senior engineer may have identified a genuine limitation in the proposed standard, or the standard may not fit every context.
+
+I would arrange a one-to-one conversation and ask for concrete examples: where does the standard add friction, what alternative is being used, and what trade-offs does that alternative introduce? I would compare both approaches against maintainability, security, testing, operability, onboarding and the ability of other squads to understand and support the code. Delivery speed matters, but I would look at total cost over the lifecycle rather than the time taken to write the first implementation.
+
+If the concern is valid, I would bring it to the relevant technical forum and help the owners improve the standard or define a documented exception. A standard should provide a safe, consistent default; it should not become dogma. We could use a time-boxed experiment or a small pilot, with agreed success criteria, before changing the guidance.
+
+If the evidence supports the current standard, I would explain the decision and its rationale, invite the developer to help with adoption, and make expectations clear. Once a decision is agreed, individual preference should not create unmanaged divergence. If the person continues to disregard it, I would address that behaviour directly and privately, understand the reason, agree corrective actions and follow up. Persistent non-compliance would be handled through the appropriate management process, proportionate to the risk.
+
+My own experience with API harmonisation, reusable components and testing improvements has shown me that consistency can reduce friction across teams, but only when the standard solves a real problem and engineers have a voice in shaping it.
+
+My principle is: challenge standards with evidence, improve them when the evidence warrants it, and then take collective responsibility for the agreed decision.`,
+          followups: [
+            ["What if the senior developer is technically stronger than you?", "I would not pretend to know more than the subject-matter expert. My responsibility is to create a sound decision process, ask the right questions and bring the relevant expertise together. I would give their technical argument proper weight. Technical strength, however, does not remove the responsibility to collaborate and respect an agreed decision. I would separate the quality of the technical challenge from the behaviour around the decision."],
+            ["What if their approach really is faster?", "I would test what 'faster' means. Is it faster to implement once, or faster to maintain, test, operate and extend? I would compare evidence over a representative period. If the alternative is genuinely better and meets the required controls, I would support changing the standard or documenting a justified exception."],
+            ["Would you force everyone to use one implementation?", "No. I would standardise where consistency materially improves safety, maintainability, interoperability or collaboration. I would not standardise incidental details that do not create meaningful shared value. A good standard defines guardrails and defaults, not unnecessary uniformity."],
+            ["What if the developer continues ignoring the decision?", "I would have a direct private conversation, refer to the specific agreed expectation and understand what is preventing alignment. I would agree a clear corrective action and timeframe. If it persists, especially where security, reliability or compliance is affected, I would escalate through the appropriate management and governance channels."],
+            ["How would you avoid slowing delivery while reaching agreement?", "I would time-box the discussion, identify the decision owner, use a small experiment where uncertainty is high, and define the minimum evidence needed. Not every disagreement needs a committee. The goal is a timely, transparent decision—not endless consensus."],
+            ["How would you get other developers to adopt the standard?", "Involve practitioners in creating it, explain the problem it solves, provide examples and migration guidance, make the compliant path easy, and collect feedback. I would monitor adoption and outcomes rather than attendance at a presentation."]
+          ],
+          evidence: "Use API variable harmonisation, reusable components and testing improvements as related evidence. Explain exactly what you personally did; do not claim sole ownership of team outcomes.",
+          frameworks: "Evidence-based decision · ADR · PDCA · SBI"
+        },
+        {
+          title: "Why do you want to move from Principal Full Stack Developer to Chapter Lead?",
+          prompt: "You have a strong engineering career. Why do you want to move from an individual contributor role into a people and craft leadership role?",
+          answer: `I would not describe this as moving away from engineering. I see it as expanding the way I contribute.
+
+Over more than 12 years in IT, including close to a decade in banking, I have built a strong engineering foundation. I started as a Java developer, moved into frontend engineering through Angular and React, and today work predominantly with React and Java Spring Boot. As a Principal Developer, I still enjoy solving complex problems, improving quality and working with talented engineers.
+
+Over time, I realised that I also get genuine satisfaction from helping other people become better at what they do. A major part of that realisation came through MentorBridge, which I co-founded. We have trained more than 100 aspiring engineers and helped over 25 secure jobs through our company partnerships. My involvement includes understanding partner companies' requirements, shaping learning programmes, mentoring students and helping them become more industry-ready.
+
+As MentorBridge grew, I recognised that good intentions and technical knowledge were not enough. I needed a more structured understanding of business, people and organisational practices. That was one of the reasons I pursued my MBA in Business Analytics. It broadened my thinking from what to build and how to build it, towards why it matters, the value and risks involved, prioritisation and how to get better outcomes through people.
+
+I have tried to apply that learning through one-to-ones, feedback, coaching, goal setting, decision-making, conflict resolution and structured planning. In my current environment, my Chapter Lead has also trusted me with mentoring junior developers in my cluster, championing an AI workgroup and participating in technical interviews. He values my feedback and supports my ideas. I see those as opportunities and responsibilities, not as proof that I have already done the full job.
+
+These experiences have reinforced my motivation to create impact beyond my own deliverables. This role brings together engineering, people development, continuous improvement and business alignment—the areas I find most meaningful.
+
+I understand that formal line management adds responsibilities such as performance management, career development and difficult conversations. I do not underestimate that transition. I believe my engineering background, MBA, MentorBridge experience and the responsibilities I have already taken on give me a strong foundation, while I continue learning the organisation's formal processes.
+
+Ultimately, I want to use my engineering experience to help build better engineers: people who grow in their craft, take ownership and deliver their best work.`,
+          followups: [
+            ["Why not remain a Principal Developer and mentor people alongside your current role?", "Informal mentoring is valuable, and I intend to remain technically connected. But a formal leadership role provides accountability and scope to develop capability systematically: understand development needs, support career growth, strengthen shared practices and address performance when needed. I want to take responsibility for those broader outcomes, not stop contributing technically."],
+            ["What makes you think you can manage people without formal direct-report experience?", "I would be transparent that mentoring and influencing are not the same as formal line management. I have practical experience developing people, structuring learning, giving feedback and coordinating with stakeholders, and I have deliberately studied management through my MBA. I still need to build experience with formal performance processes, career decisions and the organisation's HR framework. I would learn those processes carefully and seek guidance while taking accountability."],
+            ["Will you miss hands-on development?", "I will always enjoy engineering and want to retain technical credibility. I understand the balance of hands-on contribution and people responsibilities depends on the organisation's expectations. My motivation is not to stop being an engineer; it is to use my engineering experience to enable other engineers and improve the wider craft."],
+            ["Why now?", "My motivation has developed through several years of engineering, the growth of MentorBridge, my MBA and the responsibilities my current Chapter Lead has entrusted to me. These experiences have given me a clearer view of where I can contribute next. I am not treating the move as an automatic promotion; I am making a deliberate transition and understand the areas I still need to develop."],
+            ["Why should we choose you over someone with direct people-management experience?", "I would not dismiss the value of direct management experience. What I bring is a combination of deep engineering practice, banking context, business education and demonstrated people-development work outside and within my current environment. I can bring credibility with engineers and a learning mindset to the formal responsibilities. I would need to demonstrate that I can translate those strengths into consistent line management."],
+            ["What if the role requires you to spend less time coding?", "I would align on the expected balance and make the transition consciously. My value would increasingly come from improving the capability and outcomes of the chapter, not measuring my contribution by the amount of code I personally write. I would still stay close enough to the craft to ask informed questions and support sound technical decisions."]
+          ],
+          evidence: "MentorBridge (100+ trained, 25+ job outcomes), MBA in Business Analytics, current mentoring responsibility, AI workgroup champion, technical interviews, and engineering improvement examples.",
+          frameworks: "Career narrative · Evidence → motivation → role understanding · Self-awareness"
+        },
+        {
+          title: "A senior developer disagrees with a technical decision",
+          prompt: "Two experienced engineers disagree strongly about an architectural or implementation choice, and the discussion is delaying delivery.",
+          answer: `I would first make sure the disagreement is about the problem and trade-offs, not personalities. I would ask each person to explain the constraints, assumptions and evidence behind their preferred option. I would clarify the decision criteria: business need, security, reliability, maintainability, delivery impact, reversibility and operational cost.
+
+If the decision is reversible and low risk, I would prefer a time-boxed experiment or prototype. If it is difficult to reverse or carries significant risk, I would involve the accountable architect or technical decision owner and make sure the right stakeholders are consulted.
+
+I would record the decision and rationale in an appropriate decision record, including alternatives considered and any follow-up. Once the decision is made, I would expect both engineers to support it professionally, even if one disagrees. I would also check whether the disagreement revealed a gap in our standards or decision process.`,
+          followups: [
+            ["What if both options are technically valid?", "Then the decision should be based on the context and agreed criteria, not personal preference. I would compare consequences and choose the option that best fits the current constraints. Documenting the trade-offs is more useful than pretending there is one universally correct design."],
+            ["What if the discussion becomes personal?", "I would pause the technical debate and address the behaviour. I would restate the shared objective, set expectations for respectful discussion and, if necessary, speak to people separately before bringing them back together."],
+            ["Who makes the final decision?", "That depends on the decision rights and risk. I would clarify who is accountable rather than assuming the Chapter Lead makes every technical decision. I would ensure relevant experts are heard and escalate to the designated owner where needed."],
+            ["How do you prevent this happening repeatedly?", "Clarify decision ownership, establish lightweight design-review practices for significant choices, document decisions and create agreed technical principles. Review the process if it consistently creates delay."]
+          ],
+          evidence: "Draw on your experience in cross-team engineering discussions and harmonisation, but use a concrete example only if you can accurately describe it.",
+          frameworks: "RAPID · ADR · Impact / reversibility"
+        },
+        {
+          title: "Production incident vs strategic deadline",
+          prompt: "A critical service incident requires engineering attention while a strategic delivery milestone is at risk.",
+          answer: `I would not treat this as a simple choice between operations and delivery. First, I would follow the incident process and clarify severity, customer impact, service risk and who has incident command or decision authority. Stabilising the service and protecting customers comes first where the incident warrants it.
+
+I would make capacity and trade-offs visible, communicate early with product and delivery stakeholders, and replan the milestone rather than allowing teams to absorb the conflict silently. Once the service is stable, I would support a blameless review focused on root causes, contributing conditions and prevention. I would also check whether the incident revealed a capability or reliability gap that deserves prioritisation.
+
+The objective is to protect service reliability while making the delivery consequences explicit and managed.`,
+          followups: [
+            ["Who decides to stop feature delivery?", "The decision should follow the incident governance and delegated authority. I would bring accurate impact and capacity information to the accountable decision-maker rather than make commitments outside my authority."],
+            ["What if the business refuses to move the deadline?", "I would explain the risk and present options with consequences: reduce scope, move the date, add approved capacity or accept a clearly documented risk through the proper governance. I would not promise an unsafe outcome."],
+            ["How do you avoid blaming the engineer who introduced the defect?", "Use a blameless review that examines code, tests, deployment controls, system design, review practices and operational signals. Accountability still matters, but learning requires understanding the system that allowed the failure."]
+          ],
+          evidence: "Use only an incident you personally experienced if asked for a real example. Do not invent a production incident.",
+          frameworks: "Incident management · RACI · Five Whys · Blameless review"
+        },
+        {
+          title: "Repeated missed commitments",
+          prompt: "A team member repeatedly misses commitments and other team members are absorbing the work.",
+          answer: `I would address the pattern privately and promptly, using specific examples rather than labels such as 'unreliable'. I would explain the impact on the team and delivery, then listen to understand the cause. It could be unclear expectations, unrealistic workload, dependencies, capability gaps, personal circumstances or behaviour.
+
+Together, we would clarify priorities and agree realistic commitments, support and checkpoints. If there is a capability gap, I would consider coaching, pairing or training. If workload or dependencies are the issue, I would address those with the relevant people. I would document agreed actions and review progress.
+
+If the pattern continues despite clear expectations and reasonable support, I would follow the formal performance process and involve the appropriate HR or management partners. I would also protect the rest of the team from carrying an indefinite hidden burden.`,
+          followups: [
+            ["What if the person says the commitments were unrealistic?", "I would examine the planning assumptions and compare them with actual capacity and dependencies. If our estimates or process contributed, I would correct that. Accountability must be fair and based on commitments that were genuinely agreed."],
+            ["What if the person becomes defensive?", "I would stay factual, listen and separate intent from impact. I would make clear that the goal is to understand and improve the situation, not to label the person. If necessary, I would pause and continue the conversation with clear notes and support."],
+            ["How long would you give them?", "There is no universal duration. It depends on severity, risk, previous history and the agreed improvement plan. I would use clear checkpoints and act promptly when customer, security, conduct or team-health risks are serious."]
+          ],
+          evidence: "Use a real mentoring or collaboration example only if it involved agreed expectations and follow-up. Do not imply you have conducted formal performance management if you have not.",
+          frameworks: "SBI · GROW · SMART"
+        },
+        {
+          title: "AI testing requested immediately",
+          prompt: "Business stakeholders expect AI testing automation to be rolled out quickly across several teams.",
+          answer: `I would start by clarifying the problem rather than assume that AI is the solution. What testing bottleneck are we trying to address—test design, test maintenance, regression execution, defect detection or feedback time? I would establish a baseline and identify a low-risk use case for a time-boxed pilot.
+
+Before using tools, I would check approved platforms, data classification, security, privacy, licensing and human-review requirements, particularly in a banking environment. I would define success measures such as useful test coverage, defect detection, maintenance effort, reliability and total cost—not simply the number of generated tests.
+
+I would involve practitioners in evaluating the output, document limitations and compare the pilot with the existing process. If there is measurable value and controls are satisfied, I would propose a gradual rollout with training and feedback. If not, I would adapt or stop the experiment.
+
+I have experience using AI assistance in engineering and Playwright-related testing work, so I would bring practical curiosity while keeping human accountability and controls central.`,
+          followups: [
+            ["What if the pilot does not show measurable value?", "I would share the evidence honestly, understand why the hypothesis failed and either refine the use case or stop. We should not continue a tool adoption simply because it is fashionable."],
+            ["How would you address developers who distrust AI-generated tests?", "I would not mandate blind trust. I would show where the tool helps, where it fails, and require review. Adoption should be based on usefulness and safe practice, with developers involved in shaping the workflow."],
+            ["What metrics would you track?", "Baseline and compare useful test coverage, defect detection, test stability, maintenance effort, feedback time and cost. I would also review false positives, false confidence and security or privacy issues."]
+          ],
+          evidence: "Your Playwright and AI-assisted testing experience is relevant. Be precise about which parts you implemented, which tools you used and what defects were identified.",
+          frameworks: "PDCA · SMART · Risk-based pilot"
+        },
+        {
+          title: "Onshore/offshore ownership dispute",
+          prompt: "Teams disagree about hand-offs, responsibility and who should resolve production defects.",
+          answer: `I would first understand the actual workflow from both teams, including time-zone constraints, service responsibilities, hand-off information and where work is getting stuck. I would avoid framing the issue as an onshore-versus-offshore problem.
+
+I would map responsibilities for detection, triage, technical investigation, decision-making, communication and resolution. Then I would work with the relevant delivery and service owners to agree a practical working agreement: clear ownership, required hand-off information, escalation route and expected response.
+
+I would document the agreement, test it on real work and review whether hand-off delays and unresolved ownership issues decrease. If the root cause is unclear architecture or insufficient access, process changes alone will not solve it; those issues need separate ownership.`,
+          followups: [
+            ["What if neither team accepts ownership?", "I would identify the accountable service or product owner and clarify decision rights. The work cannot remain unowned. I would make the operational risk visible and escalate through the agreed route."],
+            ["How would you address cultural or communication differences?", "Use clear written expectations, inclusive meeting practices, explicit hand-off templates and confirmation of shared understanding. Avoid assumptions about individuals or locations."],
+            ["How would you measure improvement?", "Look at hand-off delays, time to acknowledge and resolve, reopened work, incidents caused by unclear ownership and feedback from both teams. Interpret the numbers with context."]
+          ],
+          evidence: "Use an actual cross-team example if available. Do not claim to have managed offshore suppliers or teams unless that was part of your responsibility.",
+          frameworks: "RACI · Working agreements · PDCA"
+        },
+        {
+          title: "Budget forecast overrun",
+          prompt: "The chapter forecast indicates spending may exceed the approved plan.",
+          answer: `I would validate the forecast before reacting: distinguish actual spend, committed spend and forecast assumptions. I would identify the drivers, such as capacity, supplier commitments, licences, cloud usage or unplanned work, and understand which costs are controllable.
+
+I would work with the budget owner and finance partner to assess options and business impact. Options might include reprioritising work, reducing scope, adjusting timing or seeking approval for additional spend. I would not make commitments or change supplier arrangements outside my authority.
+
+I would communicate early, present the evidence and trade-offs, and follow the organisation's approval and procurement controls. Afterwards, I would improve the forecasting assumptions or review cadence if the variance exposed a planning weakness.`,
+          followups: [
+            ["What if you have never owned a budget?", "I would be transparent about that. I understand the principles of forecasting, variance analysis and decision support through my business education, but I would learn BNP's financial controls and work with the accountable budget owner. I would not overstate previous budget ownership."],
+            ["Would you cut training to stay within budget?", "Not automatically. I would evaluate the expected value, urgency and alternatives. Cutting development can create a larger capability cost later. Any change should be based on priorities and evidence."],
+            ["What if a supplier asks for an urgent extension?", "I would review the contractual need and business impact with procurement, finance and the accountable owner. I would not authorise an extension outside delegated authority."]
+          ],
+          evidence: "MBA Business Analytics supports your value and cost perspective, but do not claim actual budget ownership if you have not had it.",
+          frameworks: "Variance analysis · Scenario planning · RACI"
+        },
+        {
+          title: "Local-language challenge",
+          prompt: "A chapter member struggles to participate fully in a local-language meeting, while the role requires effective communication with the group.",
+          answer: `I would first understand the actual communication requirement and the impact on the person's ability to participate. I would not make assumptions about capability based on language alone. I would explore practical options such as providing key information in writing, clarifying meeting language, using summaries or ensuring important people conversations happen in a language everyone understands.
+
+I would also be transparent about any language requirement attached to the role and involve the appropriate HR or management partner where necessary. The objective is fair participation and effective communication, while respecting the organisation's legitimate requirements.`,
+          followups: [
+            ["What if the language is an explicit requirement of the position?", "I would clarify the required proficiency and the situations in which it is essential. I would be honest about the gap, explore development or practical support where appropriate, and not promise an accommodation that I cannot authorise."],
+            ["How would you handle sensitive 1:1 conversations?", "Use a language in which both parties can communicate accurately and comfortably, within organisational policy. If interpretation or HR support is needed, arrange it appropriately and protect confidentiality."]
+          ],
+          evidence: "Be honest about your own Dutch proficiency if asked. Do not imply that your wife's language ability represents yours.",
+          frameworks: "Inclusive leadership · Clear communication · Stakeholder alignment"
+        },
+        {
+          title: "Why should we select you?",
+          prompt: "Several candidates have strong engineering backgrounds. What makes you a credible choice for this people and craft leadership responsibility?",
+          answer: `I would bring a combination of engineering credibility, business understanding and practical people-development experience.
+
+Technically, I have more than 12 years in IT, close to a decade in banking and experience across Java, React and Spring Boot. I have contributed to engineering improvements around testing, migration, reusable components and knowledge sharing.
+
+Beyond my role, MentorBridge has given me practical experience building structured learning programmes, engaging with companies, mentoring students and helping more than 25 people secure jobs. My MBA broadened my perspective on business value, cost, risk and organisational behaviour.
+
+In my current environment, I have also been trusted to mentor junior developers, champion an AI workgroup and contribute to technical interviews. I value these responsibilities because they allow me to contribute through others as well as through my own delivery.
+
+I recognise that formal people management and some responsibilities such as budget or supplier ownership are areas where I would need to learn the organisation's processes and build experience. I would not pretend otherwise. I believe my combination of skills gives me a strong foundation, and I would bring humility, consistency and accountability to the role.`,
+          followups: [
+            ["What is your biggest development gap?", "Formal line-management experience is the clearest gap. I have practised mentoring, coaching and influencing, but performance processes, career decisions and organisational HR responsibilities require further learning and experience. I would address that directly through the organisation's framework, guidance and feedback."],
+            ["What would your current colleagues say about you?", "I would focus on qualities I can support with examples: ownership, continuous learning, technical problem-solving, willingness to share knowledge and taking initiative. I would avoid claiming universal praise and acknowledge that I am still developing."],
+            ["What would you bring in the first three months?", "First understand people, existing priorities and decision rights; then align on a small number of capability or engineering improvements; then execute one or two focused initiatives and review their impact. I would avoid arriving with a predetermined transformation agenda."]
+          ],
+          evidence: "Use the exact evidence you can substantiate: 12+ years, banking experience, MentorBridge 100+ trained / 25+ job outcomes, MBA, mentoring, AI workgroup, interviews and engineering improvements.",
+          frameworks: "Evidence-based positioning · 30–60–90"
+        }
       ];
       const cards = [
         ["What is STAR?", "Situation, Task, Action, Result. Keep Action specific and substantial."],
